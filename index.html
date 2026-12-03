@@ -48,10 +48,13 @@ a{color:inherit;text-decoration:none}
 #stage.dark #projects{background:#343434}
 #gallery{background:#ececec}
 #stage.dark.albumpage #gallery{background:#343434}
-.screen.on.applet-in{z-index:4;opacity:0;animation:screenFade .2s ease forwards}
-.screen.on.applet-out{z-index:6;pointer-events:none;opacity:1;animation:screenFadeOut .16s ease forwards}
+.screen.on.applet-in{z-index:4;opacity:0;animation:screenFade .18s ease forwards}
+.screen.on.applet-out{z-index:6;pointer-events:none;opacity:1;animation:screenFadeOut .14s ease forwards}
 @keyframes screenFade{from{opacity:0}to{opacity:1}}
 @keyframes screenFadeOut{from{opacity:1}to{opacity:0}}
+/* phone: no fade flash — screens cut in over home */
+#stage.portrait{transition:none}
+#stage.portrait .screen.on.applet-in,#stage.portrait .screen.on.applet-out{animation:none;opacity:1}
 .box{position:absolute;width:1920px;height:1080px;left:calc(50% - 960px);top:calc(50% - 540px)}
 
 /* ============ sleep: home is already on, dimmed ============ */
@@ -615,12 +618,13 @@ body.dark:has(#stage.albumpage){background:#343434}
 #stage.portrait .ps-name-row{position:static;left:auto;right:auto;top:auto;display:flex;align-items:center;justify-content:flex-start;gap:12px;margin:0}
 #stage.portrait .ps-name{position:static;font-size:42px;line-height:1.15;min-width:0;font-weight:600}
 #stage.portrait .ps-pencil{position:static;width:28px;height:28px;flex:none;opacity:.55}
-#stage.portrait .ps-now{position:static;left:auto;right:auto;top:auto;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center;margin:0}
-#stage.portrait .ps-game{position:relative;left:auto;top:auto;width:64px;height:64px;grid-row:1 / span 3;border-radius:10px}
-#stage.portrait .ps-game.app{width:64px;height:64px;filter:none}
-#stage.portrait .ps-sub{position:static;font-size:26px;line-height:1.35;max-width:none;min-width:0;white-space:normal}
-#stage.portrait .ps-online{position:static;font-size:28px}
-#stage.portrait .ps-game-name{position:static;font-size:34px;line-height:1.25;white-space:normal;max-width:none;overflow-wrap:break-word}
+#stage.portrait .ps-now{position:static;left:auto;right:auto;top:auto;display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:18px;row-gap:2px;align-items:center;margin:0}
+#stage.portrait .ps-game{position:relative;left:auto;top:auto;width:112px;height:112px;grid-row:1 / span 3;border-radius:18px;object-fit:contain;box-shadow:none}
+#stage.portrait .ps-game.app{width:112px;height:112px;left:auto;top:auto;border-radius:22px;filter:none}
+#stage.portrait .ps-sub{position:static;font-size:26px;line-height:1.25;max-width:none;min-width:0;white-space:normal}
+#stage.portrait .ps-online{position:static;font-size:26px;line-height:1.2;align-self:end}
+#stage.portrait .ps-online i{width:14px;height:16px}
+#stage.portrait .ps-game-name{position:static;font-size:34px;line-height:1.15;white-space:normal;max-width:none;overflow-wrap:break-word}
 #stage.portrait .ps-social{position:static;left:auto;top:auto;margin:0;gap:18px;display:flex;flex-wrap:wrap}
 #stage.portrait .ps-social a{height:44px}
 #stage.portrait .ps-social img{height:44px}
@@ -1098,8 +1102,10 @@ const menuItems=$$('#menu .mi');
 
 function updateRow(anim=true){
   if(PORTRAIT){
+    /* free-scroll on phone — don't yank the row back to a snapped tile */
     if(rowDrag || rowCoast) return;
-    const x=tileOffset(S.tile);
+    const span=rowSpan();
+    const x=Math.max(span.min, Math.min(span.max, row._x||0));
     if(!anim) row.style.transition='none';
     row._x=x;
     row.style.transform=`translateX(${x}px)`;
@@ -1123,9 +1129,16 @@ function renderSel(){
 }
 function homeMove(dx,dy){
   if(PORTRAIT && S.screen==='home' && S.zone==='tiles' && dx && !dy){
-    const n=Math.max(0, Math.min(realTiles-1, S.tile+dx));
-    if(n===S.tile){ SFX.bonk(); return; }
-    snapRowTo(n, true);
+    const span=rowSpan();
+    const step=span.t+span.g;
+    const x=Math.max(span.min, Math.min(span.max, (row._x||0)-dx*step));
+    if(x===(row._x||0)){ SFX.bonk(); return; }
+    stopRowCoast();
+    row._x=x;
+    row.style.transition='transform .28s cubic-bezier(.2,.85,.2,1)';
+    row.style.transform=`translateX(${x}px)`;
+    previewTile(nearestTile(x));
+    S.zone='tiles'; S.tile=nearestTile(x);
     SFX.move(); buzz(4);
     return;
   }
@@ -1240,7 +1253,9 @@ function finishRowDrag(clientX, clientY){
   setTimeout(()=>{ suppressHomeClick=false; }, 450);
   if(tap){
     const tile=d.tile;
-    snapRowTo(d.start, false);
+    row._x=d.ox;
+    row.style.transition='none';
+    row.style.transform=`translateX(${d.ox}px)`;
     if(tile && !tile.classList.contains('ph')){
       S.zone='tiles'; S.tile=+tile.dataset.i;
       renderSel();
@@ -1255,33 +1270,40 @@ function finishRowDrag(clientX, clientY){
     if(dt>0) v=(b.x-a.x)/dt/d.scale;
   }
   if(Math.sign(v)!==Math.sign(dx)) v=0;
-  let target=nearestTile(row._x||0);
-  if(Math.abs(v)>0.55){
-    target=Math.max(0, Math.min(realTiles-1, target+(v<0?1:-1)));
+  const span=rowSpan();
+  row._x=Math.max(span.min, Math.min(span.max, row._x||0));
+  S.tile=nearestTile(row._x);
+  S.zone='tiles';
+  row.style.transition='none';
+  if(Math.abs(v)>0.08) startRowCoast(v);
+  else {
+    row.style.transform=`translateX(${row._x}px)`;
+    previewTile(S.tile);
   }
-  if(Math.abs(v)>0.2) startRowCoast(v, target);
-  else snapRowTo(target, true);
 }
 let rowCoast=0;
 function stopRowCoast(){ if(rowCoast){ cancelAnimationFrame(rowCoast); rowCoast=0; } }
-function startRowCoast(v, target){
+function startRowCoast(v){
   stopRowCoast();
-  if(Math.abs(v)<0.12){ snapRowTo(target ?? nearestTile(row._x||0), true); return; }
+  if(Math.abs(v)<0.08) return;
   let last=performance.now();
-  const goal=typeof target==='number' ? target : nearestTile(row._x||0);
   const step=(now)=>{
     const dt=Math.min(34, now-last); last=now;
     const span=rowSpan();
     let x=(row._x||0)+v*dt;
-    const hit=x<span.min||x>span.max;
-    x=Math.max(span.min, Math.min(span.max, x));
-    v*=Math.pow(0.988, dt);
+    if(x<span.min){ x=span.min; v=0; }
+    else if(x>span.max){ x=span.max; v=0; }
+    v*=Math.pow(0.992, dt);
     row._x=x;
     row.style.transition='none';
     row.style.transform=`translateX(${x}px)`;
     previewTile(nearestTile(x));
-    if(!hit && Math.abs(v)>0.08) rowCoast=requestAnimationFrame(step);
-    else { rowCoast=0; snapRowTo(goal, true); }
+    if(Math.abs(v)>0.03) rowCoast=requestAnimationFrame(step);
+    else {
+      rowCoast=0;
+      S.tile=nearestTile(x);
+      S.zone='tiles';
+    }
   };
   rowCoast=requestAnimationFrame(step);
 }
@@ -1795,10 +1817,9 @@ function openScreen(id){
     s.style.zIndex='';
   });
   home.classList.add('on','under'); home.inert=true;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  scr.classList.remove('applet-out','enter');
+  const reduce=PORTRAIT || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scr.classList.remove('applet-out','enter','applet-in');
   if(reduce){
-    scr.classList.remove('applet-in');
     scr.classList.add('on');
   } else {
     /* add on + applet-in together so .on.applet-in {opacity:0} wins before first paint */
@@ -1831,7 +1852,7 @@ function back(){
   if(!cur || cur.classList.contains('applet-out')) return;
   SFX.back(); buzz(6);
   $$('video', cur).forEach(v=>{ if(!v.paused) v.pause(); });
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ showHome(false); return; }
+  if(PORTRAIT || matchMedia('(prefers-reduced-motion: reduce)').matches){ showHome(false); return; }
   const gen=++navGen;
   cur.classList.remove('applet-in');
   cur.classList.add('applet-out');
