@@ -356,6 +356,7 @@ a.with-sum{text-decoration:none}
 .play .tx b{top:50%;margin-top:-24px;font-size:22px;line-height:28px;color:#000}
 .play .tx span{top:50%;margin-top:4px;font-size:16px;line-height:20px;color:#0047FF}
 .play .tx span.dim{color:#8B8B8B}
+.ps-meta{display:contents}
 .ps-ava{position:absolute;left:21px;top:39px;width:239px;height:239px;object-fit:cover;background:#f4b36a;filter:drop-shadow(1px 1px 3.5px rgba(0,0,0,.25))}
 .ps-rule{position:absolute;left:284px;width:474px;height:1px;background:#D2D2D2}
 .ps-rule.r1{top:39px}
@@ -588,8 +589,12 @@ body.dark:has(#stage.albumpage){background:#343434}
 #stage.dark.portrait .ps-bio{background:#3a3a3a}
 #stage.dark.portrait .ps-rule{background:#5c5c5c}
 #stage.portrait .ps-panel,#stage.portrait .ps-dividers,#stage.portrait #psSel{display:none}
-#stage.portrait .ps-play{position:relative;width:100%;height:auto}
-#stage.portrait .ps-main{position:relative;left:auto;top:auto;right:auto;bottom:auto;width:auto;height:auto;background:#F8F8F8;padding:28px 4px 12px}
+#stage.portrait .ps-play{position:relative;width:100%;height:auto;margin-top:8px;padding:8px 8px 24px;border-top:1px solid #d2d2d2;background:#fff}
+#stage.portrait .ps-main{
+  position:relative;left:auto;top:auto;right:auto;bottom:auto;width:auto;height:auto;min-height:0;
+  display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-areas:"ava meta" "bio bio";
+  column-gap:28px;row-gap:22px;align-items:start;padding:20px 20px 12px;background:#fff;
+}
 #stage.portrait .plays{position:relative;inset:auto;display:flex;flex-direction:column;overflow:visible}
 #stage.portrait .play::before{display:none}
 #stage.portrait .pv-play-h{position:relative;height:72px;display:flex;align-items:center}
@@ -604,38 +609,35 @@ body.dark:has(#stage.albumpage){background:#343434}
 #stage.portrait .play .tx b,#stage.portrait .play .tx span{position:static;left:auto;top:auto;margin-top:0;white-space:normal}
 #stage.portrait .play .tx b{display:block;font-size:34px;line-height:1.25;overflow-wrap:break-word}
 #stage.portrait .play .tx span{display:block;margin-top:4px;font-size:28px;line-height:1.3}
-#stage.portrait .ps-main{position:relative;height:auto;min-height:0;padding:276px 4px 8px;background:#fff}
-#stage.portrait .ps-ava{display:block;position:absolute;left:4px;top:8px;width:248px;height:248px}
-#stage.portrait .ps-rule{display:block;position:absolute;left:272px;right:4px;width:auto;height:1px;background:#D2D2D2}
-#stage.portrait .ps-rule.r1{top:12px}
-#stage.portrait .ps-rule.r2{top:78px}
-#stage.portrait .ps-rule.r3{top:214px}
-#stage.portrait .ps-name-row{position:absolute;left:272px;right:8px;top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
-#stage.portrait .ps-name{position:static;font-size:36px;line-height:1.15;min-width:0}
-#stage.portrait .ps-pencil{position:static;width:28px;height:28px;flex:none}
-#stage.portrait .ps-now{position:absolute;left:272px;right:8px;top:90px;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;margin:0}
-#stage.portrait .ps-game{position:relative;left:auto;top:auto;width:72px;height:72px;grid-row:1 / span 3}
-#stage.portrait .ps-game.app{width:72px;height:72px;filter:none}
-#stage.portrait .ps-sub{position:static;font-size:26px;line-height:1.3;max-width:none;min-width:0;white-space:normal}
-#stage.portrait .ps-online{position:static;font-size:26px}
-#stage.portrait .ps-game-name{position:static;font-size:32px;line-height:1.2;white-space:normal;max-width:none;overflow-wrap:break-word}
-#stage.portrait .ps-social{position:absolute;left:272px;top:226px;margin:0;gap:14px;display:flex}
-#stage.portrait .ps-social a{height:36px}
-#stage.portrait .ps-social img{height:36px}
-#stage.portrait .ps-bio{position:relative;left:auto;top:auto;width:auto;height:auto;margin:8px 0 0;padding:18px 16px;background:#F3F3F3;font-size:32px;line-height:46px}
+#stage.portrait .ps-ava{display:block;grid-area:ava;position:relative;left:auto;top:auto;width:200px;height:200px;border-radius:12px;object-fit:cover}
+#stage.portrait .ps-rule{display:none}
+#stage.portrait .ps-meta{grid-area:meta;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:4px}
+#stage.portrait .ps-name-row{position:static;left:auto;right:auto;top:auto;display:flex;align-items:center;justify-content:flex-start;gap:12px;margin:0}
+#stage.portrait .ps-name{position:static;font-size:42px;line-height:1.15;min-width:0;font-weight:600}
+#stage.portrait .ps-pencil{position:static;width:28px;height:28px;flex:none;opacity:.55}
+#stage.portrait .ps-now{position:static;left:auto;right:auto;top:auto;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center;margin:0}
+#stage.portrait .ps-game{position:relative;left:auto;top:auto;width:64px;height:64px;grid-row:1 / span 3;border-radius:10px}
+#stage.portrait .ps-game.app{width:64px;height:64px;filter:none}
+#stage.portrait .ps-sub{position:static;font-size:26px;line-height:1.35;max-width:none;min-width:0;white-space:normal}
+#stage.portrait .ps-online{position:static;font-size:28px}
+#stage.portrait .ps-game-name{position:static;font-size:34px;line-height:1.25;white-space:normal;max-width:none;overflow-wrap:break-word}
+#stage.portrait .ps-social{position:static;left:auto;top:auto;margin:0;gap:18px;display:flex;flex-wrap:wrap}
+#stage.portrait .ps-social a{height:44px}
+#stage.portrait .ps-social img{height:44px}
+#stage.portrait .ps-bio{grid-area:bio;position:relative;left:auto;top:auto;width:auto;height:auto;margin:0;padding:22px 20px;background:#F3F3F3;font-size:32px;line-height:46px;border-radius:14px}
 #stage.portrait .ps-bio p{margin:0 0 14px}
-#stage.portrait .ps-play{margin-top:18px;padding-top:4px;border-top:0;background:#fff}
+#stage.portrait .ps-bio p:last-child{margin-bottom:0}
 #stage.portrait .album{left:36px;right:36px;top:calc(40px + var(--safe-t));bottom:calc(150px + var(--safe-b))}
 #stage.portrait .album-head{height:auto;min-height:88px}
 #stage.portrait .album-title{font-size:56px;gap:16px}
 #stage.portrait .album-title svg{width:56px;height:56px}
 #stage.portrait .album-count{font-size:40px}
-#stage.portrait .album-grid{grid-template-columns:repeat(3,1fr);gap:18px;padding:10px 6px 48px;overflow-y:auto;touch-action:none;overscroll-behavior:contain}
+#stage.portrait .album-grid{grid-template-columns:repeat(3,1fr);gap:16px;padding:10px 4px 56px;overflow-y:auto;touch-action:none;overscroll-behavior:contain}
 #stage.portrait .gal-frame{
   border-radius:12px;-webkit-tap-highlight-color:transparent;
-  transform:translateZ(0);transition:transform .16s cubic-bezier(.2,.85,.2,1),filter .16s ease,box-shadow .16s ease;
+  transform:translateZ(0);transition:transform .14s cubic-bezier(.2,.85,.2,1),filter .14s ease;
 }
-#stage.portrait .gal-frame.press{transform:scale(.955);filter:brightness(.9);box-shadow:0 0 0 4px rgba(0,226,255,.55)}
+#stage.portrait .gal-frame.press{transform:scale(.97);filter:brightness(.92)}
 #stage.portrait .gal-frame.sel{box-shadow:none}
 #stage.portrait:has(#ctrl.pad) .gal-frame.sel{box-shadow:0 0 0 5px #00e2ff}
 #stage.portrait #viewer{touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -740,22 +742,24 @@ body.dark:has(#stage.albumpage){background:#343434}
         <div class="ps-main">
           <img class="ps-ava" src="assets/kk-slider.jpg" alt="K.K. Slider" />
           <i class="ps-rule r1"></i><i class="ps-rule r2"></i><i class="ps-rule r3"></i>
-          <div class="ps-name-row">
-            <div class="ps-name">Brady Williams</div>
-            <svg class="ps-pencil" viewBox="0 0 21 21" aria-hidden="true"><path transform="matrix(1 0 0 1 1.687 0)" d="M19.313 6.727L8.699 17.488L8.474 17.261C8.411 17.308 8.343 17.349 8.267 17.381L8.133 17.427L1.254 19.296C0.514 19.497 -0.162 18.821 0.034 18.077L1.877 11.103C1.947 10.837 2.110 10.635 2.315 10.507L12.679 0 19.313 6.727ZM1.701 17.619L6.919 16.202L3.1 12.33 1.701 17.619Z" fill="currentColor"/><path transform="matrix(0.965 -0.262 0.256 0.967 0 15.82)" d="M2.647 0 4.939 4.018.355 4.018Z" fill="currentColor"/></svg>
-          </div>
-          <div class="ps-now">
-            <img class="ps-game" src="" alt="" />
-            <div class="ps-online off"><i></i>Offline</div>
-            <div class="ps-game-name">Not playing right now</div>
-            <div class="ps-sub"></div>
-          </div>
-          <div class="ps-social">
-            <a href="https://www.youtube.com/@twobrady" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/icon-youtube.png" alt=""></a>
-            <a href="https://www.instagram.com/bradyslogbook/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icon-instagram.png" alt=""></a>
-            <a href="https://www.tiktok.com/@enzymefan5" target="_blank" rel="noopener" aria-label="TikTok"><img src="assets/icon-tiktok.png" alt=""></a>
-            <a href="https://www.linkedin.com/in/brady-williams-uga/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt=""></a>
-            <a href="mailto:bmw60291@uga.edu" aria-label="Email"><img src="assets/icon-gmail.png" alt=""></a>
+          <div class="ps-meta">
+            <div class="ps-name-row">
+              <div class="ps-name">Brady Williams</div>
+              <svg class="ps-pencil" viewBox="0 0 21 21" aria-hidden="true"><path transform="matrix(1 0 0 1 1.687 0)" d="M19.313 6.727L8.699 17.488L8.474 17.261C8.411 17.308 8.343 17.349 8.267 17.381L8.133 17.427L1.254 19.296C0.514 19.497 -0.162 18.821 0.034 18.077L1.877 11.103C1.947 10.837 2.110 10.635 2.315 10.507L12.679 0 19.313 6.727ZM1.701 17.619L6.919 16.202L3.1 12.33 1.701 17.619Z" fill="currentColor"/><path transform="matrix(0.965 -0.262 0.256 0.967 0 15.82)" d="M2.647 0 4.939 4.018.355 4.018Z" fill="currentColor"/></svg>
+            </div>
+            <div class="ps-now">
+              <img class="ps-game" src="" alt="" />
+              <div class="ps-online off"><i></i>Offline</div>
+              <div class="ps-game-name">Not playing right now</div>
+              <div class="ps-sub"></div>
+            </div>
+            <div class="ps-social">
+              <a href="https://www.youtube.com/@twobrady" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/icon-youtube.png" alt=""></a>
+              <a href="https://www.instagram.com/bradyslogbook/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icon-instagram.png" alt=""></a>
+              <a href="https://www.tiktok.com/@enzymefan5" target="_blank" rel="noopener" aria-label="TikTok"><img src="assets/icon-tiktok.png" alt=""></a>
+              <a href="https://www.linkedin.com/in/brady-williams-uga/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt=""></a>
+              <a href="mailto:bmw60291@uga.edu" aria-label="Email"><img src="assets/icon-gmail.png" alt=""></a>
+            </div>
           </div>
           <div class="ps-bio" id="psBio"></div>
         </div>
@@ -1094,8 +1098,8 @@ const menuItems=$$('#menu .mi');
 
 function updateRow(anim=true){
   if(PORTRAIT){
-    const span=rowSpan();
-    const x=Math.max(span.min, Math.min(span.max, row._x||0));
+    if(rowDrag || rowCoast) return;
+    const x=tileOffset(S.tile);
     if(!anim) row.style.transition='none';
     row._x=x;
     row.style.transform=`translateX(${x}px)`;
@@ -1119,13 +1123,10 @@ function renderSel(){
 }
 function homeMove(dx,dy){
   if(PORTRAIT && S.screen==='home' && S.zone==='tiles' && dx && !dy){
-    const span=rowSpan();
-    const x=Math.max(span.min, Math.min(span.max, (row._x||0)-dx*(span.t+span.g)));
-    row._x=x;
-    row.style.transition='';
-    row.style.transform=`translateX(${x}px)`;
-    previewTile(nearestTile(x));
-    SFX.move();
+    const n=Math.max(0, Math.min(realTiles-1, S.tile+dx));
+    if(n===S.tile){ SFX.bonk(); return; }
+    snapRowTo(n, true);
+    SFX.move(); buzz(4);
     return;
   }
   let moved=false;
@@ -1188,13 +1189,34 @@ function previewTile(i){
   tiles.forEach((el,k)=>el.classList.toggle('sel', k===i));
   menuItems.forEach(el=>el.classList.remove('sel'));
 }
+function tileOffset(i){
+  const span=rowSpan();
+  const cx=span.left+i*(span.t+span.g)+span.t/2;
+  return Math.max(span.min, Math.min(span.max, W/2-cx));
+}
+function snapRowTo(i, anim=true){
+  stopRowCoast();
+  const x=tileOffset(i);
+  row._x=x;
+  if(!anim){
+    row.style.transition='none';
+    row.style.transform=`translateX(${x}px)`;
+    void row.offsetWidth;
+    row.style.transition='';
+  } else {
+    row.style.transition='transform .34s cubic-bezier(.2,.85,.2,1)';
+    row.style.transform=`translateX(${x}px)`;
+  }
+  previewTile(i);
+  S.zone='tiles'; S.tile=i;
+}
 function moveRowDrag(clientX, clientY){
   if(!rowDrag) return false;
   if(clientX===rowDrag.lx && clientY===rowDrag.ly) return rowDrag.moved;
   const dx=clientX-rowDrag.x, dy=clientY-rowDrag.y;
   if(!rowDrag.moved){
-    if(Math.hypot(dx,dy)<56) return false;
-    if(Math.abs(dx)<Math.abs(dy)*1.2) return false;
+    if(Math.hypot(dx,dy)<22) return false;
+    if(Math.abs(dx)<Math.abs(dy)*1.15) return false;
     rowDrag.moved=true;
   }
   const now=performance.now();
@@ -1202,7 +1224,7 @@ function moveRowDrag(clientX, clientY){
   rowDrag.hist.push({x:clientX,t:now});
   rowDrag.hist=rowDrag.hist.filter(s=>now-s.t<120);
   const span=rowSpan();
-  const x=Math.max(span.min-140, Math.min(span.max+140, rowDrag.ox+dx/rowDrag.scale));
+  const x=Math.max(span.min-100, Math.min(span.max+100, rowDrag.ox+dx/rowDrag.scale));
   row._x=x;
   row.style.transform=`translateX(${x}px)`;
   previewTile(nearestTile(x));
@@ -1212,19 +1234,13 @@ function finishRowDrag(clientX, clientY){
   if(!rowDrag) return;
   const d=rowDrag; rowDrag=null;
   try{ homeEl.releasePointerCapture(d.id); }catch(_){}
-  row.style.transition='none';
-  void row.offsetWidth;
-  row.style.transition='';
-  void row.offsetWidth;
   const dx=clientX-d.x, dy=clientY-d.y;
-  const tap=!d.moved || Math.hypot(dx,dy)<80;
+  const tap=!d.moved || Math.hypot(dx,dy)<36;
   suppressHomeClick=true;
   setTimeout(()=>{ suppressHomeClick=false; }, 450);
   if(tap){
     const tile=d.tile;
-    row._x=d.ox;
-    row.style.transition='none';
-    row.style.transform=`translateX(${d.ox}px)`;
+    snapRowTo(d.start, false);
     if(tile && !tile.classList.contains('ph')){
       S.zone='tiles'; S.tile=+tile.dataset.i;
       renderSel();
@@ -1239,27 +1255,33 @@ function finishRowDrag(clientX, clientY){
     if(dt>0) v=(b.x-a.x)/dt/d.scale;
   }
   if(Math.sign(v)!==Math.sign(dx)) v=0;
-  row.style.transition='none';
-  startRowCoast(v);
+  let target=nearestTile(row._x||0);
+  if(Math.abs(v)>0.55){
+    target=Math.max(0, Math.min(realTiles-1, target+(v<0?1:-1)));
+  }
+  if(Math.abs(v)>0.2) startRowCoast(v, target);
+  else snapRowTo(target, true);
 }
 let rowCoast=0;
 function stopRowCoast(){ if(rowCoast){ cancelAnimationFrame(rowCoast); rowCoast=0; } }
-function startRowCoast(v){
+function startRowCoast(v, target){
   stopRowCoast();
-  if(Math.abs(v)<0.12) return;
+  if(Math.abs(v)<0.12){ snapRowTo(target ?? nearestTile(row._x||0), true); return; }
   let last=performance.now();
+  const goal=typeof target==='number' ? target : nearestTile(row._x||0);
   const step=(now)=>{
     const dt=Math.min(34, now-last); last=now;
     const span=rowSpan();
     let x=(row._x||0)+v*dt;
     const hit=x<span.min||x>span.max;
     x=Math.max(span.min, Math.min(span.max, x));
-    v*=Math.pow(0.993, dt);
+    v*=Math.pow(0.988, dt);
     row._x=x;
     row.style.transition='none';
     row.style.transform=`translateX(${x}px)`;
-    if(!hit && Math.abs(v)>0.035) rowCoast=requestAnimationFrame(step);
-    else rowCoast=0;
+    previewTile(nearestTile(x));
+    if(!hit && Math.abs(v)>0.08) rowCoast=requestAnimationFrame(step);
+    else { rowCoast=0; snapRowTo(goal, true); }
   };
   rowCoast=requestAnimationFrame(step);
 }
@@ -1533,22 +1555,25 @@ function bindCoast(box){
     const t=e.touches[0];
     const dx=t.clientX-g.x, dy=t.clientY-g.y;
     if(!g.go){
-      if(Math.hypot(dx,dy)<8) return;
-      if(Math.abs(dx)>Math.abs(dy)){ g=null; return; }
+      if(Math.hypot(dx,dy)<12) return;
+      if(Math.abs(dx)>Math.abs(dy)*1.05){ g=null; return; }
       g.go=1;
+      box._scrolledAt=performance.now();
     }
     e.preventDefault();
     const scale=(stage.getBoundingClientRect().height/H)||1;
     const max=Math.max(0, box.scrollHeight-box.clientHeight);
     box.scrollTop=Math.max(0, Math.min(max, g.top-(t.clientY-g.y)/scale));
+    box._scrolledAt=performance.now();
     noteScroll(box);
     const now=performance.now();
     g.hist.push({y:t.clientY,t:now});
-    g.hist=g.hist.filter(s=>now-s.t<100);
+    g.hist=g.hist.filter(s=>now-s.t<110);
   }, {passive:false});
   box.addEventListener('touchend', ()=>{
     if(!g || !g.go){ g=null; return; }
     const hist=g.hist; g=null;
+    box._scrolledAt=performance.now();
     let v=0;
     if(hist.length>=2){
       const a=hist[0], b=hist[hist.length-1], dt=b.t-a.t;
@@ -1557,7 +1582,7 @@ function bindCoast(box){
     const scale=(stage.getBoundingClientRect().height/H)||1;
     v/=scale;
     noteScroll(box);
-    if(Math.abs(v)<0.05) return;
+    if(Math.abs(v)<0.06) return;
     let last=performance.now();
     const step=(now)=>{
       const dt=Math.min(32, now-last); last=now;
@@ -1566,9 +1591,10 @@ function bindCoast(box){
       if(top<=0){ top=0; v=0; }
       else if(top>=max){ top=max; v=0; }
       box.scrollTop=top;
+      box._scrolledAt=performance.now();
       noteScroll(box);
-      v*=Math.pow(0.994, dt);
-      if(v && Math.abs(v)>0.02) raf=requestAnimationFrame(step);
+      v*=Math.pow(0.99, dt);
+      if(v && Math.abs(v)>0.025) raf=requestAnimationFrame(step);
       else raf=0;
     };
     raf=requestAnimationFrame(step);
@@ -1696,12 +1722,15 @@ function buildGallery(){
   $('#gallery .album-count').textContent=`All Photos (${GALLERY.length})`;
   const grid=$('#gallery .album-grid');
   grid.innerHTML=GALLERY.map((g,i)=>`<button class="gal-frame" data-i="${i}" aria-label="${esc(g.cap)}"><img src="${g.src}" alt="${esc(g.cap)}" draggable="false" style="object-position:${g.pos||'center'}"></button>`).join('');
+  const gridScroll=$('#gallery .album-grid');
   $$('#gallery .gal-frame').forEach((el,i)=>{
     el.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse' && S.screen==='gallery' && S.idx.gallery!==i){ S.idx.gallery=i; SFX.move(); renderGallery(); } });
     let tap=null, openedAt=0;
     const clearPress=()=>{ el.classList.remove('press'); tap=null; };
+    const recentlyScrolled=()=> performance.now()-(gridScroll._scrolledAt||0) < 280;
     const openGal=()=>{
       if(performance.now()-openedAt<380) return;
+      if(PORTRAIT && recentlyScrolled()) return;
       openedAt=performance.now();
       el.classList.remove('press');
       el.style.transition='none';
@@ -1715,16 +1744,15 @@ function buildGallery(){
       if(!PORTRAIT || e.button!==0 || !e.isPrimary || e.pointerType==='mouse') return;
       tap={id:e.pointerId,x:e.clientX,y:e.clientY};
       el.classList.add('press');
-      try{ el.setPointerCapture(e.pointerId); }catch(err){}
     });
     el.addEventListener('pointermove', e=>{
       if(!tap || e.pointerId!==tap.id) return;
-      if(Math.hypot(e.clientX-tap.x, e.clientY-tap.y)>12){ el.classList.remove('press'); tap.dead=1; }
+      if(Math.hypot(e.clientX-tap.x, e.clientY-tap.y)>20){ el.classList.remove('press'); tap.dead=1; }
     });
     el.addEventListener('pointerup', e=>{
       if(!tap || e.pointerId!==tap.id) return;
       const t=tap; clearPress();
-      if(t.dead || Math.hypot(e.clientX-t.x, e.clientY-t.y)>12) return;
+      if(t.dead || Math.hypot(e.clientX-t.x, e.clientY-t.y)>20 || recentlyScrolled()) return;
       openGal();
     });
     el.addEventListener('pointercancel', clearPress);
@@ -2191,8 +2219,9 @@ $('#viewerBack').addEventListener('click', e=>{ e.stopPropagation(); SFX.init();
     if(!g || e.pointerId!==g.id) return;
     let dx=e.clientX-g.x, dy=e.clientY-g.y;
     if(!g.axis){
-      if(Math.hypot(dx,dy)<10) return;
-      g.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+      if(Math.hypot(dx,dy)<16) return;
+      g.axis=Math.abs(dx)>Math.abs(dy)*1.1?'x':(Math.abs(dy)>Math.abs(dx)*1.1?'y':0);
+      if(!g.axis) return;
     }
     e.preventDefault();
     const s=scale();
@@ -2202,7 +2231,7 @@ $('#viewerBack').addEventListener('click', e=>{ e.stopPropagation(); SFX.init();
       let sx=dx/s;
       if(atEdge(sx<0?1:-1)) sx*=0.28;
       g.dx=sx; g.dy=0;
-      const fade=1-Math.min(0.28, Math.abs(sx)/900);
+      const fade=1-Math.min(0.22, Math.abs(sx)/1100);
       c.style.opacity=String(fade);
       c.style.transform='translate3d('+sx+'px,0,0)';
     } else {
@@ -2210,10 +2239,10 @@ $('#viewerBack').addEventListener('click', e=>{ e.stopPropagation(); SFX.init();
       if(sy<0) sy*=0.18;
       g.dy=sy; g.dx=0;
       const sink=Math.max(0,sy);
-      c.style.opacity=String(1-Math.min(0.35, sink/900));
-      c.style.transform='translate3d(0,'+sy+'px,0) scale('+(1-Math.min(0.08,sink/2400))+')';
+      c.style.opacity=String(1-Math.min(0.3, sink/1000));
+      c.style.transform='translate3d(0,'+sy+'px,0) scale('+(1-Math.min(0.07,sink/2600))+')';
       const back=$('.viewer-back', v);
-      if(back) back.style.opacity=String(Math.max(0.12, 1-sink/520));
+      if(back) back.style.opacity=String(Math.max(0.18, 1-sink/560));
     }
     const now=performance.now();
     g.hist.push({x:e.clientX,y:e.clientY,t:now});
@@ -2233,13 +2262,13 @@ $('#viewerBack').addEventListener('click', e=>{ e.stopPropagation(); SFX.init();
     viewerGesture=performance.now();
     const c=card(), {vx,vy}=vel(drag.hist);
     if(drag.axis==='y'){
-      if(drag.dy>120 || vy>0.55){ buzz(6); closeViewer(); }
+      if(drag.dy>150 || vy>0.65){ buzz(6); closeViewer(); }
       else spring();
       return;
     }
     const dir=drag.dx<0?1:-1;
     const w=c.offsetWidth||480;
-    const go=Math.abs(drag.dx)>Math.min(110,w*0.12) || Math.abs(vx)>0.45;
+    const go=Math.abs(drag.dx)>Math.min(130,w*0.14) || Math.abs(vx)>0.55;
     if(!go || !canSwipe() || atEdge(dir)){ if(go && atEdge(dir)) SFX.bonk(); spring(); return; }
     buzz(5);
     const anim=c.animate([
