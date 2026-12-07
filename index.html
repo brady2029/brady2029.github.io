@@ -135,14 +135,15 @@ a{color:inherit;text-decoration:none}
 #stage.portrait .tile{border-radius:31px;overflow:visible}
 #stage.portrait .tile .img{border-radius:31px}
 #stage.portrait .tile .glow{
-  left:-16px;top:-16px;width:calc(var(--t) + 32px);height:calc(var(--t) + 32px);
-  border-radius:46px;overflow:hidden;clip-path:none;
+  left:-9px;top:-9px;width:calc(var(--t) + 18px);height:calc(var(--t) + 18px);
+  border-radius:40px;overflow:hidden;clip-path:none;
 }
 #stage.portrait .tile.sel .glow{transform:translateZ(0)}
-#stage.portrait .menu{overflow:visible}
+#stage.portrait .menu{overflow:visible;padding:22px 20px}
 #stage.portrait .mi{overflow:visible}
-#stage.portrait .mi .ring{inset:-14px;clip-path:none;overflow:hidden}
+#stage.portrait .mi .ring{inset:-8px;clip-path:none;overflow:hidden;border-radius:50%}
 #stage.portrait .mi.sel .ring{transform:translateZ(0)}
+#stage.portrait .mi.sel .face{box-shadow:0 0 0 4px var(--menu-solid)}
 #stage.dark .spin{display:none}
 .spin i{position:absolute;width:50%;height:50%;border-radius:50%;filter:blur(60px)}
 .spin i:nth-child(1){left:50%;top:0;background:#ff66b8}
@@ -511,13 +512,13 @@ body.dark:has(#stage.albumpage){background:#343434}
 #stage.portrait #home .row,
 #stage.portrait .tile{touch-action:none}
 #stage.portrait #home .row{left:56px;top:var(--row-top, 640px)}
-#stage.portrait .tile .ttl{font-size:52px;top:-78px;letter-spacing:-1.2px}
-#stage.portrait .menu{top:var(--menu-top, 1360px);width:calc(100% - 144px);flex-wrap:nowrap;justify-content:center;gap:0 8px;padding:14px 20px;border-radius:70px}
+#stage.portrait .tile .ttl{font-size:52px;top:-102px;letter-spacing:-1.2px}
+#stage.portrait .menu{top:var(--menu-top, 1360px);width:calc(100% - 144px);flex-wrap:nowrap;justify-content:center;gap:0 8px;padding:22px 20px;border-radius:70px}
 #stage.portrait .menu .grp{display:contents}
 #stage.portrait .mi{width:112px;height:112px;border-radius:56px}
 #stage.portrait .mi svg{width:84px;height:84px}
 #stage.portrait .mi.nso svg{width:112px;height:112px}
-#stage.portrait .mi .lbl{font-size:42px;bottom:calc(100% + 28px)}
+#stage.portrait .mi .lbl{font-size:40px;bottom:calc(100% + 36px)}
 #stage.portrait .box{left:0;top:0;width:100%;height:100%}
 #stage.portrait .scroll{top:calc(210px + var(--safe-t));bottom:calc(188px + var(--safe-b));overflow-y:auto;overflow-x:hidden;padding:8px 52px 36px;scrollbar-width:none;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #stage.portrait #experience .scroll,
