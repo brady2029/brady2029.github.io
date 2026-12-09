@@ -134,16 +134,17 @@ a{color:inherit;text-decoration:none}
 #stage.portrait #home,#stage.portrait #home .row{overflow:visible}
 #stage.portrait .tile{border-radius:31px;overflow:visible}
 #stage.portrait .tile .img{border-radius:31px}
+#stage.portrait .tile.sel .img{border-width:4px}
 #stage.portrait .tile .glow{
-  left:-9px;top:-9px;width:calc(var(--t) + 18px);height:calc(var(--t) + 18px);
-  border-radius:40px;overflow:hidden;clip-path:none;
+  left:-5px;top:-5px;width:calc(var(--t) + 10px);height:calc(var(--t) + 10px);
+  border-radius:36px;overflow:hidden;clip-path:none;
 }
 #stage.portrait .tile.sel .glow{transform:translateZ(0)}
-#stage.portrait .menu{overflow:visible;padding:22px 20px}
+#stage.portrait .menu{overflow:visible;padding:34px 22px}
 #stage.portrait .mi{overflow:visible}
-#stage.portrait .mi .ring{inset:-8px;clip-path:none;overflow:hidden;border-radius:50%}
+#stage.portrait .mi .ring{inset:-4px;clip-path:none;overflow:hidden;border-radius:50%}
 #stage.portrait .mi.sel .ring{transform:translateZ(0)}
-#stage.portrait .mi.sel .face{box-shadow:0 0 0 4px var(--menu-solid)}
+#stage.portrait .mi.sel .face{box-shadow:0 0 0 2.5px var(--menu-solid)}
 #stage.dark .spin{display:none}
 .spin i{position:absolute;width:50%;height:50%;border-radius:50%;filter:blur(60px)}
 .spin i:nth-child(1){left:50%;top:0;background:#ff66b8}
@@ -512,13 +513,13 @@ body.dark:has(#stage.albumpage){background:#343434}
 #stage.portrait #home .row,
 #stage.portrait .tile{touch-action:none}
 #stage.portrait #home .row{left:56px;top:var(--row-top, 640px)}
-#stage.portrait .tile .ttl{font-size:52px;top:-102px;letter-spacing:-1.2px}
-#stage.portrait .menu{top:var(--menu-top, 1360px);width:calc(100% - 144px);flex-wrap:nowrap;justify-content:center;gap:0 8px;padding:22px 20px;border-radius:70px}
+#stage.portrait .tile .ttl{font-size:52px;top:-148px;letter-spacing:-1.2px}
+#stage.portrait .menu{top:var(--menu-top, 1360px);width:calc(100% - 144px);flex-wrap:nowrap;justify-content:center;gap:0 8px;padding:34px 22px;border-radius:70px}
 #stage.portrait .menu .grp{display:contents}
 #stage.portrait .mi{width:112px;height:112px;border-radius:56px}
 #stage.portrait .mi svg{width:84px;height:84px}
 #stage.portrait .mi.nso svg{width:112px;height:112px}
-#stage.portrait .mi .lbl{font-size:40px;bottom:calc(100% + 36px)}
+#stage.portrait .mi .lbl{font-size:40px;bottom:calc(100% + 56px)}
 #stage.portrait .box{left:0;top:0;width:100%;height:100%}
 #stage.portrait .scroll{top:calc(210px + var(--safe-t));bottom:calc(188px + var(--safe-b));overflow-y:auto;overflow-x:hidden;padding:8px 52px 36px;scrollbar-width:none;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #stage.portrait #experience .scroll,
@@ -1049,7 +1050,7 @@ function safeStage(scale){
 }
 function layoutPortraitHome(safe){
   if(!PORTRAIT){ stage.style.removeProperty('--row-top'); stage.style.removeProperty('--menu-top'); stage.style.removeProperty('--t'); return; }
-  const topChrome=(safe.t||0)+280, botChrome=(safe.b||0)+220, menuBlock=200, gap=80;
+  const topChrome=(safe.t||0)+280, botChrome=(safe.b||0)+220, menuBlock=230, gap=80;
   const avail=H-topChrome-botChrome-menuBlock-gap;
   const t=Math.max(420, Math.min(600, Math.round(avail)));
   const block=t+gap+menuBlock;
