@@ -8,6 +8,11 @@
 <meta name="description" content="Brady Williams — Finance + MIS @ University of Georgia. Projects, research and experience." />
 <link rel="icon" type="image/png" href="assets/favicon.png?v=5" />
 <link rel="apple-touch-icon" href="assets/favicon.png?v=5" />
+<link rel="preload" as="image" href="assets/podium.jpg" />
+<link rel="preload" as="image" href="assets/poster.jpg" />
+<link rel="preload" as="image" href="assets/projects.jpg" />
+<link rel="preload" as="image" href="assets/friends.jpg" />
+<link rel="preload" as="image" href="assets/profile.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Karla:wght@400;500;700&family=Nanum+Gothic:wght@400;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -425,7 +430,7 @@ body:has(#stage.albumpage){background:#ececec}
 .album-title svg{width:42px;height:42px;display:block;flex:none}
 .album-count{font-size:32px;font-weight:400;letter-spacing:-.3px;white-space:nowrap}
 .album-rule{flex:none;height:2px;background:#c4c4c4}
-.album-grid{position:relative;flex:1;min-height:0;margin-top:18px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-content:start;overflow-y:auto;scrollbar-width:none;padding:8px}
+.album-grid{position:relative;flex:1;min-height:0;margin-top:18px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-content:start;justify-content:center;overflow-y:auto;scrollbar-width:none;padding:8px}
 .album-grid::-webkit-scrollbar{display:none}
 .gal-frame{position:relative;aspect-ratio:16/9;padding:0;border-radius:0;overflow:hidden;background:#d5d5d5;outline:none}
 .gal-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -919,7 +924,7 @@ const RESEARCH = [
 ];
 
 const PROJECTS = [
-  { name:'Classify', when:'May 2026 — Present', role:'Co-Founder', media:'assets/classify.mp4', logo:'assets/classify-logo.png',
+  { name:'Classify', when:'May 2026 — Present', role:'Co-Founder', media:'assets/classify.mp4', poster:'assets/classify-poster.jpg', logo:'assets/classify-logo.png',
     url:'https://learnclassify.com',
     desc:'An AI workspace where students do homework on a virtual whiteboard and teachers see where mistakes occur. Classify got a $7,500 award through UGA\'s {Franklin CREATE!|https://franklincreate.uga.edu/}.' },
   { name:'Leaser', when:'Oct 2025 — Dec 2025', role:'Co-Creator', logo:'assets/leaser-mark.png',
@@ -1085,7 +1090,7 @@ function fit(){
   stage.style.setProperty('--safe-b', safe.b+'px');
   stage.style.setProperty('--safe-l', safe.l+'px');
   layoutPortraitHome(safe);
-  updateRow(false); fitProfile(); fitResearchTitle();
+  updateRow(false); fitProfile(); fitResearchTitle(); layoutAlbum();
   if(S.screen==='about') renderAbout();
   if(S.screen==='projects') renderProjects();
   if(S.screen==='gallery') renderGallery(false);
@@ -1125,7 +1130,7 @@ const S={ screen:'home', zone:'tiles', tile:0, menu:0, lastMenu:0, idx:{experien
 const row=$('#row');
 row.innerHTML = TILES.map((t,i)=>{
   if(t.ph) return `<div class="tile ph" data-i="${i}" aria-hidden="true"><div class="img"></div></div>`;
-  return `<button class="tile" data-i="${i}" aria-label="${t.title}"><span class="glow"><span class="spin"><i></i><i></i><i></i><i></i></span></span><div class="img"><img src="${t.img}" alt="" ${t.cover?'class="fill"':`style="${t.pos}"`}></div><span class="ttl">${GAMECARD}${t.title}</span></button>`;
+  return `<button class="tile" data-i="${i}" aria-label="${t.title}"><span class="glow"><span class="spin"><i></i><i></i><i></i><i></i></span></span><div class="img"><img src="${t.img}" alt="" fetchpriority="high" decoding="async" ${t.cover?'class="fill"':`style="${t.pos}"`}></div><span class="ttl">${GAMECARD}${t.title}</span></button>`;
 }).join('');
 const tiles=$$('.tile', row), realTiles=TILES.filter(t=>!t.ph).length;
 const menuItems=$$('#menu .mi');
@@ -1814,6 +1819,26 @@ function go(target){
   SFX.open(); openScreen(scr);
 }
 
+function layoutAlbum(){
+  const grid=$('#gallery .album-grid');
+  if(!grid) return;
+  if(PORTRAIT){
+    grid.style.gridTemplateColumns='';
+    grid.style.justifyContent='';
+    return;
+  }
+  const n=Math.max(1, $$('.gal-frame', grid).length || (typeof GALLERY!=='undefined' ? GALLERY.length : 1));
+  const cols=6, gap=12, pad=8;
+  const rows=Math.max(1, Math.ceil(n/cols));
+  const availW=grid.clientWidth-pad*2;
+  const availH=grid.clientHeight-pad*2;
+  if(availW<80 || availH<80) return;
+  const maxW=(availW-(cols-1)*gap)/cols;
+  const maxH=(availH-(rows-1)*gap)/rows;
+  const w=Math.min(maxW, Math.max(40, maxH*16/9));
+  grid.style.gridTemplateColumns=`repeat(${cols}, ${w.toFixed(2)}px)`;
+  grid.style.justifyContent='center';
+}
 function buildGallery(){
   $('#gallery .album-count').textContent=`All Photos (${GALLERY.length})`;
   const grid=$('#gallery .album-grid');
@@ -1870,13 +1895,68 @@ function renderGallery(){
 }
 
 buildExp(); buildResearch(); buildProjects(); buildAbout(); buildGallery();
+parkScreenMedia();
 ['#experience','#research','#projects'].forEach(id=>{ const box=$(id+' .scroll'); if(box) bindCoast(box); });
 bindCoast($('#gallery .album-grid'));
 $$('.scroll').forEach(box=>box.addEventListener('scroll', ()=>noteScroll(box), {passive:true}));
 
 let openedAt=0;
+function parkScreenMedia(){
+  $$('.screen').forEach(scr=>{
+    if(scr.id==='home') return;
+    $$('img,video', scr).forEach(el=>{
+      const src=el.getAttribute('src');
+      if(!src) return;
+      el.dataset.src=src;
+      el.removeAttribute('src');
+      if(el.tagName==='VIDEO') el.preload='none';
+    });
+  });
+}
+function wakeScreen(id, videos=true){
+  const scr=$('#'+id); if(!scr) return;
+  $$('img[data-src]', scr).forEach(el=>{
+    if(el.getAttribute('src')!==el.dataset.src) el.setAttribute('src', el.dataset.src);
+  });
+  if(!videos) return;
+  $$('video[data-src]', scr).forEach(el=>{
+    if(el.getAttribute('src')!==el.dataset.src) el.setAttribute('src', el.dataset.src);
+  });
+}
+function whenHomeReady(fn){
+  const imgs=$$('#row img, #profile img');
+  const pending=imgs.filter(img=>!img.complete);
+  if(!pending.length){ fn(); return; }
+  let left=pending.length;
+  const done=()=>{ if(--left<=0) fn(); };
+  pending.forEach(img=>{
+    img.addEventListener('load', done, {once:true});
+    img.addEventListener('error', done, {once:true});
+  });
+}
+function prefetchScreens(){
+  const order=['experience','research','projects','gallery','about'];
+  let i=0;
+  const step=()=>{
+    while(i<order.length && S.screen===order[i]) i++;
+    if(i>=order.length) return;
+    const id=order[i++];
+    wakeScreen(id, false);
+    const imgs=$$('#'+id+' img[src]');
+    let left=imgs.filter(img=>!img.complete).length;
+    if(!left){ step(); return; }
+    const done=()=>{ if(--left<=0) step(); };
+    imgs.forEach(img=>{
+      if(img.complete) return;
+      img.addEventListener('load', done, {once:true});
+      img.addEventListener('error', done, {once:true});
+    });
+  };
+  step();
+}
 function openScreen(id){
   if(!$('#'+id) || S.screen===id) return;
+  wakeScreen(id, true);
   openedAt=performance.now();
   navGen++;
   S.screen=id; setRed(false); stage.classList.toggle('userpage', id==='about'); stage.classList.remove('newspage'); stage.classList.toggle('albumpage', id==='gallery'); $('#hintLR').hidden = true;
@@ -1908,7 +1988,7 @@ function openScreen(id){
   if(id==='research') renderResearch(false);
   if(id==='projects') renderProjects();
   if(id==='about'){ S.idx.about=-1; fitProfile(); renderAbout(); }
-  if(id==='gallery') renderGallery(false);
+  if(id==='gallery'){ layoutAlbum(); renderGallery(false); }
   renderSel();
   /* defer media so the fade isn't blocked by video decode */
   requestAnimationFrame(()=>{
@@ -2534,6 +2614,11 @@ stage.addEventListener('touchend', e=>{
 /* boot — open on the home screen */
 fit(); showHome(true); sleepFace(false);
 if(document.fonts) document.fonts.ready.then(fit);
+whenHomeReady(()=>{
+  const start=()=>prefetchScreens();
+  if(window.requestIdleCallback) requestIdleCallback(start, {timeout:900});
+  else setTimeout(start, 280);
+});
 
 /* =====================================================================
    LIVE STATUS — "Online · Playing X for 2 hours" card on the user page
